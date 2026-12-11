@@ -1,0 +1,66 @@
+# OCPP Operations Test Plan
+
+## 1. Purpose
+
+Define practical tests to validate communication between virtual EV chargers and the Charging Station Management System (CSMS), using OCPP 2.0.1.
+
+**Business scenario:** A simulated charging network of 50 charge points across Lisbon and Setúbal.
+
+## 2. Test Scenarios
+
+| Test ID | Test Scenario | OCPP Message / Function | Expected Result |
+
+| OCPP-01 | Charger connects to CSMS | BootNotification | Charger registration is accepted |
+| OCPP-02 | Charger sends heartbeat | Heartbeat | CSMS receives periodic communication |
+| OCPP-03 | Charger reports status | StatusNotification | Connector status is visible in CSMS |
+| OCPP-04 | Charging session starts | TransactionEvent | Session start is recorded |
+| OCPP-05 | Charging session ends | TransactionEvent | Session completion and energy data are recorded |
+| OCPP-06 | Charger loses connection | Connection interruption | Charger communication failure is identified |
+| OCPP-07 | Charger reconnects | BootNotification / Heartbeat | Communication is restored |
+| OCPP-08 | Smart charging profile | SetChargingProfile | Charging power limit is applied, where supported |
+
+## 3. Operational Checks
+
+For each test, verify:
+
+- Charger identity and connectivity
+- OCPP message received by the CSMS
+- Correct charger and connector status
+- Charging session records
+- Energy values in kWh, where available
+- Error messages and incident logs
+- Recovery after communication failure
+
+## 4. Test Evidence
+
+Record the following for each executed test:
+
+| Field | Description |
+
+| Test ID | OCPP test reference |
+| Date | Execution date |
+| Charger ID | Virtual charger identifier |
+| Result | Pass / Fail / Blocked |
+| Evidence | Screenshot or message log |
+| Issue | Observed problem |
+| Action | Investigation or corrective action |
+
+## 5. Acceptance Criteria
+
+The test plan is considered validated when:
+
+1. The virtual charger communicates successfully with the CSMS.
+2. Charger status and communication messages can be inspected.
+3. Charging session events are recorded correctly.
+4. A simulated communication failure can be identified.
+5. Charger reconnection can be verified.
+6. A charging profile can be tested where the simulator and CSMS support it.
+
+## 6. Test Environment and Limitations
+
+- Virtual chargers and simulated operational data.
+- Target protocol: OCPP 2.0.1.
+- Target CSMS: CitrineOS.
+- No live public charging network or production charger is involved.
+- Actual test results will be recorded only after execution.
+- Simulator protocol support and available message types must be verified before testing.
