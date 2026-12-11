@@ -1,0 +1,24 @@
+# Smart Charging & Site Peak Demand Management
+
+## Why We Tested This
+At busy hubs in Lisbon, connecting 8 to 10 fast chargers on a shared 500 kW grid connection can easily overload the site transformer during evening rush hours. Using OCPP 2.0.1 smart charging (`SetChargingProfile`), we cap total site power below the grid limit without disconnecting active drivers.
+
+## Test Setup (Lisbon Hub Simulation)
+- **Site:** Lisbon Oriente Hub (`LIS-HUB-01`, 10 DC chargers, `500 kW` contracted grid limit)
+- **Protocol Mechanism:** OCPP 2.0.1 `SetChargingProfile` (`TxDefaultProfile` / `ChargingStationMaxProfile`)
+- **Scenario:** 6 EVs plug in simultaneously between `18:00` and `20:00` (each capable of `115–130 kW` intake, similar to our `Rey-DEMO-5` baseline run).
+
+## Before vs. After Load Management
+
+| Metric | Unmanaged Charging (Baseline) | Smart Charging Enabled (`SetChargingProfile`) | Operational Impact |
+
+| **Site Grid Limit** | `500 kW` | `500 kW` | Contracted transformer threshold |
+| **Measured Peak Demand** | `690 kW` (Overload!) | `480 kW` | **-30.4% peak reduction** (stays safely under limit) |
+| **Active Sessions Dropped** | `0` (simulated breaker trip risk) | `0` | All 6 vehicles stayed connected |
+| **Per-Charger Cap During Peak** | Uncapped (`~115 kW` each) | Dynamically capped at `80 kW` each | Smooth load sharing until demand drops |
+| **Total Energy Delivered (3h window)** | `810 kWh` | `785 kWh` | `96.9%` energy delivered without grid penalty |
+
+## How the OCPP 2.0.1 Flow Works
+1. **Monitor site load:** CitrineOS aggregates active `MeterValues` (`power_kw`) across all connectors at `LIS-HUB-01`.
+2. **Trigger power cap:** When total site draw approaches `450 kW` (90% of grid capacity), the CSMS sends `SetChargingProfile` (`limit: 80000 W`) to active EVSEs.
+3. **Restore full speed:** Once early vehicles finish charging after `20:00`, the CSMS clears or raises the charging profile so remaining vehicles ramp back up to full speed.
