@@ -10,7 +10,7 @@ This analysis supports charging-session validation, energy monitoring, operation
 
 | Field | Value |
 |---|---|
-| Environment | Chargeflux simulator |
+| Environment | rey simulator |
 | Protocol | OCPP 2.0.1 |
 | Transaction ID | T-1797270573188-1 |
 | EVSE ID | 1 |
